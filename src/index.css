@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f7f5fc;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --border-glass: rgba(124, 58, 237, 0.14);
+  --text-primary: #121429;
+  --text-secondary: #4e5472;
+  --grain-opacity: 0.025;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    background-image:
+      radial-gradient(at 15% 10%, rgba(139, 92, 246, 0.11) 0px, transparent 50%),
+      radial-gradient(at 85% 20%, rgba(236, 72, 153, 0.09) 0px, transparent 48%),
+      radial-gradient(at 50% 85%, rgba(56, 189, 248, 0.08) 0px, transparent 52%);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Futuristic Light Glass Studio Panels */
+.glass-studio {
+  background: var(--bg-glass);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 20px 45px rgba(76, 46, 156, 0.08),
+    0 2px 10px rgba(17, 19, 34, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed 0%, #db2777 52%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle organic film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Perspective helpers for 3D transforms */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Hide custom cursor on touch/coarse pointer or reduced motion */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1eef9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6, #ec4899);
+  border-radius: 9999px;
+}
